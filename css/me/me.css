@@ -1,0 +1,60 @@
+#main-container{
+    padding: 20px;
+}
+aside{
+    width: 250px;
+}
+.aside-container{
+    background-color: #fff;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+    padding: 0 !important;
+}
+.n-item{
+    font-weight: 500;
+    padding: 10px 20px;
+}
+.n-item:hover:not(.nav-caption){
+    background-color: rgba(211, 211, 211,0.5);
+}
+.nav-caption{
+    font-size: 0.87rem;
+    font-weight: 600;
+    margin: 10px 0 0;
+}
+.nav-hasmenu a{
+    color: rgb(97, 97, 97);
+    display: flex;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 400;
+    color: rgba(3, 3, 111,0.65);
+}
+.n-item.active{
+    background-color:rgba(211, 211, 211,0.5);
+}
+
+
+/* ***********************************************My blog page*********************************************** */
+.home-container .main-container{
+    padding: 20px;
+}
+.home-container .add-input .add-new-blog-btn {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    margin-left: 30px;
+}
+.home-container .add-input button span{
+    font-size: 2rem;
+}
+.my-blog-container{
+    display: flex;
+    justify-content: center;
+}
+.blog-container {
+    display: flex;
+    flex-direction: column ;
+    align-items: center;
+    gap: 20px;
+    padding-right: 250px;
+}

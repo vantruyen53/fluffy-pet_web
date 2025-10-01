@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Zalando+Sans:ital,wght@0,200..900;1,200..900&display=swap');
+
+.main-color{
+    color:  rgb(22, 162, 73);
+}
+.main-bg-color{
+    background-color:  rgb(22, 162, 73);
+}
+button{
+    border: none;
+    outline: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 8px;
+    gap: 5px;
+}
+.img{
+    width: 100%;
+    height: 100%;
+}
+a{
+    text-decoration: none !important;
+    color: black ;  
+}
+a.name:hover{
+    text-decoration: underline !important;
+    cursor: pointer;
+}
+body{
+    background: #f4f5f6;
+    font-size: 15px ;
+    font-weight: 400;
+    font-family: "Roboto", sans-serif;
+}
+.avoid-nav{
+    padding-top: 80px;
+}
+.fa-star{
+    color: rgb(255, 221, 3) !important;
+}
+.fa-heart{
+    cursor: pointer;
+}
+.isFav.fa-heart{
+    color: red;
+}
+main{
+    flex: 1;
+}
+.pre-page .pre-page-btn {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 20px;
+  color: rgb(22, 162, 73);
+}
+ul {
+    list-style-type: none;
+    padding: 0 !important;
+}
+.card-boxshadow{
+    box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+}
+
+
+/* -----------------------------------------Aside----------------------------------------- */
+aside{
+    width: 300px;
+    height: auto;
+    /* box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px; */
+    position: relative;
+}
+.aside-container{
+    position: sticky;
+    top: 80px;
+    padding: 20px;
+    height: calc(100vh - 80px);
+    overflow-y: auto;
+}
+form.search{
+    position: relative;
+    border-radius: 20px;
+    display: flex; 
+    background-color: white;
+    overflow: hidden;
+}
+form.search #search-input{
+    border:none;
+    outline: none;
+    padding:8px 15px;
+    width: 100%;
+}
+.list-menu-nav{
+    margin: 20px 0;
+}
+.nav-item-btn {
+    padding: 10px;
+    margin-bottom: 10px;
+    width: 100%;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+.nav-item-btn:hover{
+    background-color:  rgb(222, 223, 223);
+}
+.nav-item-btn.active{
+    color: rgb(22, 162, 73) !important;
+}
+.nav-item-btn .item-icon{
+    font-size: 1.5rem;
+}
+.nav-item-btn .item-txt {
+    font-size: 1rem;
+    font-weight: 500;
+}
+.favorite-spas{
+    border-top: 1px solid lightgray ;
+}
+.favorite-spas .f-txt{
+    text-align: center;
+    padding: 10px 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgb(100, 100, 100);
+}
+.f-item{
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+.f-item a{
+    width: 100%;
+    border-radius: 12px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.f-item a:hover{
+    background-color: rgb(222, 223, 223);
+}
+.f-item .spa-avt{
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+.f-item .spa-name{
+    font-weight: 500;
+}
+.hr-custom{
+    width: 100%;
+    height: 1px;
+    background-color: rgb(236, 236, 236);
+}
+.fa-solid.fa-bookmark.active{
+    color: rgb(22, 162, 73)
+}
+.post{
+    display: flex;
+    justify-content: center;
+    margin: 30px 0 15px;
+}
+.post #post-btn{
+    border-radius: 8px;
+    padding: 5px 20px;
+    border: 2px solid rgb(22, 162, 73);
+    color:  rgb(22, 162, 73);
+    padding: 5px 20px;
+}
+
+/* -----------------------------------------Customer rating----------------------------------------- */
+
+.rating-list{
+  margin-top: 20px;
+  padding-bottom: 10px;
+}
+.rating-item {
+  margin-top: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid lightgray;
+}
+.rating-item .avt {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+}.rating-item .content .cus-name {
+  font-weight: 500;
+  font-size: 1rem;
+}
+.rating-item .content .text {
+  font-size: 0.9em;
+  font-size: 400;
+  display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: wrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+}
+.rating-item .content .more-infor {
+  font-size: 0.8rem;
+  display: flex;
+  gap: 20px;
+}
+
+
+/* -----------------------------------------Blog----------------------------------------- */
+.blog-card{
+    width: 550px;
+    height: auto;
+    background-color: white;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    border-radius: 12px;
+    padding: 20px;
+}
+.blog-card .b-avt{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+.blog-card .blogger{
+    font-size: 0.85rem;
+}
+.blog-card .image-content{
+    width: 100%;
+    height: auto;
+}
+.blog-card .interaction{
+    border-top: 1px solid rgb(230, 230, 230);
+    padding-top: 15px;
+    margin-top: 15px;
+}
+.blog-card .interaction .fa-regular, .fa-solid{
+    font-size: 1.35rem;
+}
+.blog-card .interaction .fa-solid.active{
+    color:  rgb(22, 162, 73);
+}
+.blog-card .action-wrapper{
+    display: flex;
+    align-items: center;
+}
+.blog-card .blog-info{
+    flex: 1;
+}
+.blog-card .topic{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.blog-card .topic .hero-txt{
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.blog-card .topic .delete-blog-btn i{
+    font-size: 0.9rem;
+}
+.blog-card .blogger .name{
+    font-weight: 500;
+}
+
+
+
+/* -----------------------------------------Scrollbar----------------------------------------- */
+.aside-container::-webkit-scrollbar{
+    width: 0;
+}

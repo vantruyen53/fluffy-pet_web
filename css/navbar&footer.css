@@ -1,0 +1,234 @@
+nav {
+  box-shadow: 5px 0px 10px 0px rgba(0, 0, 0, 0.2);
+  position: fixed;
+  top: 0;
+  flex-wrap: nowrap !important;
+  z-index: 100;
+  width: 100%;
+  background-color: #fff;
+}
+nav #toggle-btn {
+  display: none;
+}
+nav a{
+    color: rgb(88, 111, 159);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+nav .menu a:hover, 
+.nav-drop-menu a:hover,
+a.navclick{
+    color: rgb(3, 3, 111) !important;   
+}
+nav .menu a::before,
+.nav-drop-menu a::before {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: darkblue;
+  visibility: hidden;
+  transition: 0.3s ease-in-out;
+}
+nav .menu a:hover::before,
+.nav-drop-menu a:hover::before,
+a.navclick::before {
+  width: 100% !important;
+  visibility: visible !important;
+}
+
+
+nav #dropdown,
+.content-nav {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(55, 65, 81, 1);
+}
+nav .icon-nav {
+  color: rgb(22, 162, 73);
+  font-size: 1.1rem;
+}
+
+nav #login {
+  background-color: rgb(22, 162, 73);
+  color: white;
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nav-drop-menu button.nav-item{
+  display: none !important;
+}
+
+nav button .fa-solid{
+  font-size: 1.65rem;
+}
+/* nav.navbar-bottom {
+  display: none;
+}
+nav.navbar-bottom .nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+nav.navbar-bottom .nav-item .content-nav,
+.log-in {
+  font-size: 0.7rem;
+}
+nav.navbar-bottom .nav-item .icon-nav {
+  font-size: 1.2rem;
+} */
+
+.nav-drop-menu{
+  z-index: 999;
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: end;
+  display: none;
+  transition: 0.2s ease-in-out; 
+}
+.nav-drop-menu ul.link{
+  background-color: #fff;
+  width: 0;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  overflow: hidden;
+  transition: 0.2s ease-in-out;
+}
+.nav-drop-menu #close-drop-mennu{
+  text-align: start;
+  cursor: pointer;
+}
+.nav-drop-menu ul.link a{
+  color:  rgb(88, 111, 159);
+  display: block;
+}
+
+.nav-drop-menu button{
+  background-color:  rgb(22, 162, 73);
+  color: white;
+  border-radius: 8px;
+  padding: 10px 0;
+}
+.nav-drop-menu button .content-nav{
+  color: white;
+}
+
+
+
+footer *{
+  font-family: 'Chewy', cursive;
+  color: rgb(3, 3, 111);
+}
+footer img {
+  width: 150px;
+}
+footer .quick-access a {
+  padding: 0 0 10px;
+}
+footer .row h5 {
+  padding: 20px 0 0;
+}
+footer .row .h6 {
+  font-size: 13px !important;
+  line-height: 20px;
+  padding-bottom: 10px;
+}
+footer .quick-access a::before{
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1px;
+  background-color: rgb(3, 3, 111);
+  visibility: hidden;
+  transition: 0.3s ease-in-out;
+}
+
+footer .quick-access a:hover::before{
+  width: 100%;
+  visibility: visible;
+}
+
+@media (max-width: 1200px) {
+  nav .content-nav {
+    display: none;
+  }
+  nav .link {
+    gap: 1rem !important;
+  }
+  nav .link a {
+    font-size: 0.9rem;
+  }
+  nav .search-nav .input-user {
+    width: 200px;
+  }
+}
+
+@media (max-width: 992px) {
+  nav .menu {
+    display: none;
+  }
+  nav #toggle-btn {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px){
+  nav.navbar-top .nav-item:nth-child(1),
+  nav.navbar-top .nav-item:nth-child(4){
+    display: none;
+  }
+
+  .nav-drop-menu button.nav-item{
+    display: flex !important;
+  }
+}
+
+
+@media (max-width: 576px) {
+  nav.navbar-top .logo {
+    order: 1;
+  }
+  nav.navbar-top .search-nav {
+    order: 2;
+  }
+  nav.navbar-top .toggle-btn {
+    order: 3;
+  }
+  nav .left-nav, nav .right-nav{
+    gap: 20px !important;
+  }
+  /* nav.navbar-top .nav-item {
+    display: none;
+  } */
+
+  /* nav.navbar-bottom {
+    display: block;
+    top: unset;
+  }
+  nav.navbar-bottom .content-nav {
+    display: block;
+  } */
+  .nav-drop-menu ul.link{
+    width: 100vw !important;
+  }
+  nav .left-nav{
+    justify-content: space-around;
+  }
+}

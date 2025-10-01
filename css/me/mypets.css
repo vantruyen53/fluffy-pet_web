@@ -1,0 +1,233 @@
+.pets-container{
+    padding: 20px;
+}
+.add-input{
+    border-radius: 32px;
+    border: 2px solid  rgb(22, 162, 73);
+    margin: 0 0 20px 20px;
+    overflow: hidden;
+    width: fit-content;
+    background-color: #fff;
+    gap: 20px;
+}
+.add-input input{
+    flex: 1;
+    outline: none;
+    border: none;
+    background: transparent;
+    display: none;
+}
+.add-input input.open{
+    display: block;
+}
+.add-new-pet-btn{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+.add-new-pet-btn span{
+    font-size: 2rem;
+}
+.pets-infor .card-item:nth-child(2n){
+    flex: 1;
+}
+
+
+/* ***********************************************Danh sách thú cưng*********************************************** */
+.list-pets .list-container{
+    width: 220px;
+    padding: 20px ;
+    background-color: #fff;
+    border-radius: 6px;
+}
+.list-pets .heading{
+    font-weight: 500;
+    font-size: 1.2rem;
+    color: rgb(118, 118, 118);
+}
+.list-pets .main-list{
+    margin: 20px 0;
+}
+.list-pets .pet-item{
+    padding: 5px 20px;
+    background-color:  rgba(22, 162, 73,0.1);
+    border-radius: 8px;
+}
+.list-pets .pet-item .pet-avt{
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+    padding: 0;
+}
+.list-pets .pet-item .pet-name{
+    font-size: 1.1rem;
+    font-weight: 500;
+    color:  rgb(22, 162, 73);
+    min-width: 20px;
+    overflow: hidden;
+}
+.list-pets .main-list .pet-item input{
+    background: transparent;
+    min-width: 10px;
+}
+
+/* ***********************************************Thông tinthú cưng*********************************************** */
+.pets-infor input{
+    border: none;
+    background: transparent;
+}
+.pets-infor .card-item:not(.card-item.booking-history){
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 6px;
+}
+.infor-detail{
+    max-width: 650px;
+}
+.pets-infor .avt{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+.pets-infor .avt-container label{
+    background-color:  rgb(22, 162, 73);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.pets-infor label span{
+    font-size: 1.3rem;
+}
+.pets-infor .pet-name{
+    font-size: 1.4rem;
+    font-weight: 500;
+    color:  rgb(22, 162, 73);
+}
+.pets-infor .save i{
+    font-size: 1.3rem;
+    color:  rgb(22, 162, 73);
+}
+.pets-infor .save:hover{
+    background-color: rgba(211, 211, 211,0.3);
+    border-radius: 8px;
+}
+.pets-infor .infor-detail th{
+    font-size: 0.85rem;
+    color: gray;
+}
+.pets-infor td input{
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+
+/* ***********************************************Vaccin*********************************************** */
+.vaccination{
+    min-width: 220px;
+}
+.pets-infor .card-item .heading{
+    font-weight: 500;
+    color: gray;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+.add-vaccin input, .add-new-diary input{
+    border: 1px solid lightgray !important;
+    outline: none;
+    flex: 1;
+}
+.add-vaccin button span, .add-new-diary button span{
+    font-size: 1.1rem;
+    font-weight: 600;
+    color:  rgb(22, 162, 73);
+}
+.vaccination-container{
+    margin-top: 10px;
+    padding: 10px  10px 10px 30px !important;
+    background-color: rgb(217, 255, 231);
+    border-radius: 10px;
+    gap: 5px;
+}
+.vaccination-container ul{
+    list-style: '✓  ';
+}
+.vaccination-container li{
+    font-weight: 500;
+}
+
+/* ***********************************************Lịch sử spa*********************************************** */
+.bh-container{
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 6px;
+}
+.booking-history table{
+    width: 450px;
+}
+.booking-history table th{
+    border-bottom: 1px solid lightgray;
+}
+.booking-history table th{
+    text-align: center;
+    padding-bottom: 5px;
+}
+.booking-history table td{
+    padding: 15px 0 0;
+    text-align: center;
+}
+.booking-history tr td:last-child span{
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+.booking-history tr td:last-child span.done{
+    background-color:  rgba(22, 162, 73,0.1);
+    color:  rgb(22, 162, 73);
+}
+.booking-history tr td:last-child span.fail{
+    color: rgb(162, 22, 22);
+    background-color:  rgba(162, 22, 22,0.1);
+}
+
+
+
+/* ***********************************************Nhật ký thú cưng*********************************************** */
+.diary .diary-container{
+    margin: 10px 0;
+}
+.diary-container .diary-infor{
+    flex: 1;
+    padding: 10px;
+}
+.diary-container .diary-item{
+    display: flex;
+}
+.diary-container .diary-item:nth-child(odd){
+    background-color:#f9f9f9;
+}
+.diary-container .diary-item:nth-child(even){
+    background-color: rgb(240, 240, 240);
+}
+.diary-container .diary-infor .diary-date{
+    font-size: 0.7rem;
+}
+.diary-container .remove-diary{
+    width: 35px;
+}
+.diary-container .remove-diary:hover{
+    background-color: red;
+    width: 35px;
+    color: white;
+}
+.diary-container .remove-diary span{
+    font-size: 1rem;
+}
+
+

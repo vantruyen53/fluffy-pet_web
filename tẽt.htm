@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo xóa dịch vụ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .list-service-selected {
+            min-height: 100px;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .service-booked {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+        .service-booked:hover {
+            background: #bbdefb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .service-info {
+            flex: 1;
+        }
+        .service-name {
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 5px;
+        }
+        .service-price {
+            color: #666;
+            font-size: 14px;
+        }
+        .delete-service {
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .delete-service:hover {
+            background: #d32f2f;
+            transform: scale(1.1);
+        }
+        .add-service-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+        .add-service-btn:hover {
+            background: #45a049;
+        }
+        .status {
+            margin: 15px 0;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #2196f3;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Demo Xóa Dịch Vụ - Sử dụng Event Delegation</h1>
+        
+        <h2>Thêm dịch vụ:</h2>
+        <button class="add-service-btn" onclick="addService('Massage thư giãn', '300.000 VNĐ')">Massage thư giãn</button>
+        <button class="add-service-btn" onclick="addService('Facial làm đẹp', '500.000 VNĐ')">Facial làm đẹp</button>
+        <button class="add-service-btn" onclick="addService('Tẩy tế bào chết', '200.000 VNĐ')">Tẩy tế bào chết</button>
+        <button class="add-service-btn" onclick="addService('Chăm sóc móng', '150.000 VNĐ')">Chăm sóc móng</button>
+
+        <h2>Dịch vụ đã chọn:</h2>
+        <div class="list-service-selected" id="serviceList">
+            <p style="text-align: center; color: #999;">Chưa có dịch vụ nào được chọn</p>
+        </div>
+
+        <div class="status" id="status">
+            <strong>Trạng thái:</strong> Sẵn sàng thêm dịch vụ
+        </div>
+
+        <h2>Code JavaScript được sử dụng:</h2>
+        <pre style="background: #f5f5f5; padding: 15px; border-radius: 5px; overflow-x: auto;">
+<code>// ✅ GIẢI PHÁP TỐT - Event Delegation
+document.querySelector('.list-service-selected').addEventListener('click', function(event) {
+    if (event.target.classList.contains('delete-service') || 
+        event.target.closest('.delete-service')) {
+        
+        const serviceCard = event.target.closest('.service-booked');
+        if (serviceCard) {
+            // Thêm animation trước khi xóa
+            serviceCard.style.transform = 'translateX(100%)';
+            serviceCard.style.opacity = '0';
+            
+            setTimeout(() => {
+                serviceCard.remove();
+                updateStatus();
+            }, 300);
+        }
+        
+        event.preventDefault();
+        event.stopPropagation();
+    }
+});
+
+// ❌ CODE CŨ CỦA BẠN (có vấn đề)
+/*
+document.querySelectorAll('.service-booked').forEach(card => {
+    card.querySelector('.delete-service').addEventListener('click', () => {
+        console.log('delete clicked');
+        card.remove();
+    })
+})
+*/</code>
+        </pre>
+    </div>
+
+    <script>
+        let serviceCounter = 0;
+
+        // ✅ GIẢI PHÁP TỐT - Event Delegation
+        document.querySelector('.list-service-selected').addEventListener('click', function(event) {
+            if (event.target.classList.contains('delete-service') || 
+                event.target.closest('.delete-service')) {
+                
+                const serviceCard = event.target.closest('.service-booked');
+                if (serviceCard) {
+                    console.log('Xóa dịch vụ:', serviceCard.querySelector('.service-name').textContent);
+                    
+                    // Thêm animation trước khi xóa
+                    
+                    serviceCard.remove();
+                    updateStatus();
+                }
+                
+                // Ngăn event bubbling
+                event.preventDefault();
+                event.stopPropagation();
+            }
+        });
+
+        function addService(serviceName, servicePrice) {
+            serviceCounter++;
+            const serviceList = document.getElementById('serviceList');
+            
+            // Xóa thông báo "chưa có dịch vụ" nếu có
+            const emptyMessage = serviceList.querySelector('p');
+            if (emptyMessage) {
+                emptyMessage.remove();
+            }
+
+            const serviceCard = document.createElement('div');
+            serviceCard.className = 'service-booked';
+            serviceCard.innerHTML = `
+                <div class="service-info">
+                    <div class="service-name">${serviceName}</div>
+                    <div class="service-price">${servicePrice}</div>
+                </div>
+                <button class="delete-service" title="Xóa dịch vụ">
+                    🗑️
+                </button>
+            `;
+
+            serviceList.appendChild(serviceCard);
+        
+
+            updateStatus();
+        }
+
+        function updateStatus() {
+            const serviceCount = document.querySelectorAll('.service-booked').length;
+            const statusDiv = document.getElementById('status');
+            
+            if (serviceCount === 0) {
+                statusDiv.innerHTML = '<strong>Trạng thái:</strong> Chưa có dịch vụ nào được chọn';
+                // Thêm lại thông báo empty
+                const serviceList = document.getElementById('serviceList');
+                if (!serviceList.querySelector('p')) {
+                    serviceList.innerHTML = '<p style="text-align: center; color: #999;">Chưa có dịch vụ nào được chọn</p>';
+                }
+            } else {
+                statusDiv.innerHTML = `<strong>Trạng thái:</strong> Đã chọn ${serviceCount} dịch vụ`;
+            }
+        }
+
+        // Demo: Thêm vài dịch vụ ban đầu
+        // setTimeout(() => {
+        //     addService('Massage thư giãn', '300.000 VNĐ');
+        //     addService('Facial làm đẹp', '500.000 VNĐ');
+        // }, 500);
+    </script>
+</body>
+</html>

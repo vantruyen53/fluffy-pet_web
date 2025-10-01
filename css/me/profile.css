@@ -1,0 +1,85 @@
+.profile-container{
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+.profile-content{
+    width: 700px;
+    background-color: #fff;
+    padding: 20px 50px 20px 20px;
+    border-radius: 10px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+}
+.p-infor{
+    flex: 1;
+}
+ table tr td {
+  padding: 10px 10px;
+}
+table td.lable-item {
+  text-align: end;
+  color: rgb(101, 101, 101);
+}
+table tr td input {
+  font-size: 1rem;
+  width: 100%;
+}
+.p-infor .update-profile button {
+width: 100px;
+  padding: 5px 0;
+  font-size: 1.1rem;
+  border-radius: 8px;
+}
+.p-avt{
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 1px solid lightgrey;
+
+}
+.avt-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.avt-container .add-img{
+    margin-left: auto !important;
+}
+.p-avt .avt {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  align-self: center;
+  border: 1px solid rgb(227, 227, 227);
+}
+.p-avt .up-avt {
+  margin: 0 0 15px;
+  display: flex;
+  justify-content: end;
+}
+.p-avt  label span{
+    font-size: 1rem;
+}
+.p-avt  label {
+    width: 30px;
+    height: 30px;
+  background-color: rgb(22, 162, 73);
+  border-radius: 50%;
+  color: white;
+  padding: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+.p-avt .type-of-img .note-lbl {
+  font-size: 0.8remrem;
+  color: rgb(101, 101, 101);
+}
+.p-avt .type-of-img .note-lbl span {
+  font-size: 1rem;
+}
+.type-of-img small{
+    color:  rgb(101, 101, 101);
+    font-size: 0.6rem;
+}
